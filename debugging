@@ -1,0 +1,40 @@
+Check CPU Memory Usage 
+
+  top -c , btop,htop
+  Free -h
+  df -h
+  df -i
+
+3. Check Apache / PHP Error Logs
+
+  tail -f /var/log/apache2/error.log
+  tail -f /var/log/php7.4-fpm.log
+
+4. Check Connection Load
+
+netstat -plant | grep :80 | wc -l
+netstat -plant | grep :443 | wc -l
+lsof -u www-data | wc -l
+
+5. Check Apache Worker Limits
+
+grep -i 'MaxRequestWorkers' /etc/apache2/apache2.conf /etc/apache2/mods-enabled/mpm*.conf
+Too low → web “hangs”
+
+Too high → memory exhaustion
+
+Recommended: set MaxRequestWorkers based on memory capacity.
+
+dmesg | tail -n 20
+
+grep CRON /var/log/syslog
+
+Check "tmp" files and directories 
+ls -lh /tmp
+ls -lh /var/tmp
+Large or too many PHP session/upload files can fill disk.
+
+journalctl -xe | tail -n 50
+
+
+
