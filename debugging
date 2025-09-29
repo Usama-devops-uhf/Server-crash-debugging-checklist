@@ -36,5 +36,40 @@ Large or too many PHP session/upload files can fill disk.
 
 journalctl -xe | tail -n 50
 
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+How I Troubleshoot When My Application or Server Goes Down 🚨
+
+When my application is not responding, I always troubleshoot in layers → Infra → Networking → App → Dependencies → Monitoring. This method helps to quickly identify the root cause and fix downtime with minimal impact.
+
+1️⃣ Application Level
+ • First, I check the application logs to see if the service is running.
+ • Many times, it could be a crash just after deployment or some error.
+ • If needed, I restart the app service or check web server logs .
+
+2️⃣ Server / EC2 Health
+ • Next, I go to the AWS Console → EC2 → Status checks.
+ • If the instance is healthy but CloudWatch shows high CPU or memory usage, then the issue is usually with the application code (like memory leaks or heavy queries).
+
+3️⃣ Networking Layer
+ • I verify Security Groups, NACLs, and routes.
+ • If these are blocked, I can’t even SSH into the server.
+ • I also check that required ports (80/443 for web apps, DB ports for databases) are open and routing is correct.
+
+4️⃣ Dependencies Check
+ • Most apps depend on databases or external services (RDS, APIs, S3, etc.).
+ • So, I check DB health, connection limits, and IAM permissions.
+ • Example: If DB connections are full, the app will stop responding.
+
+5️⃣ Monitoring & Logs
+ • I use CloudWatch, Prometheus, or ELK logs to get more details.
+ • This usually shows me errors, timeouts, or even hidden issues like memory leaks.
+
+6️⃣ Fixing the Issue
+ • First, I do a quick fix like restarting the service.
+ • If required, I temporarily scale up the server instance.
+ • Then, I work on a permanent fix like optimizing the code, fixing memory leaks, or tuning DB queries.
+
+
 
 
